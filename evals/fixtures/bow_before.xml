@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vehicle data_version="3" bodies_id="1">
+  <authors/>
+  <bodies>
+    <body unique_id="1">
+      <components>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="-1"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp /></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="1"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="-1" z="1"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp z="1"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="1" z="1"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="-1" z="2"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp z="2"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="1" z="2"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="-1" z="3"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp z="3"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="1" z="3"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="-1" z="4"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp z="4"/></o></c>
+        <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="1" z="4"/></o></c>
+        <c d="seat_pilot"><o note="keep-bow" sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp y="1" z="2"/></o></c>
+      </components>
+    </body>
+  </bodies>
+  <logic_node_links/>
+</vehicle>

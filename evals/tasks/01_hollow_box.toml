@@ -1,0 +1,6 @@
+id = 1
+name = "hollow_box"
+title = "Hollow box, 5×3×7, one block thick"
+prompt = "Build a hollow box 5 by 3 by 7 voxels, one block thick. See swbuild://docs/api and swbuild://examples/skiff."
+reference = "hollow_box.py"
+skipped = false

@@ -1,0 +1,6 @@
+id = 6
+name = "repaint"
+title = "Repaint deck and sides"
+prompt = "Paint the deck top one colour and the sides another. Leave the seat paint unchanged. See swbuild://docs/api."
+reference = "repaint.py"
+skipped = false

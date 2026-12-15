@@ -1,0 +1,6 @@
+id = 9
+name = "microcontroller"
+title = "Altitude-hold microcontroller"
+prompt = "Skipped until the microcontroller compiler exists. See swbuild://docs/api."
+reference = ""
+skipped = true

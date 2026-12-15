@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definition name="Pilot Seat" category="0" type="1" mass="20" value="1" flags="0" tags="seat">
+  <tooltip_properties short_description="Pilot seat with two number outputs." description="Axis WS is the throttle output. Axis A/D is the steering output. Authored for swbuild."/>
+  <voxel_min x="0" y="0" z="0"/>
+  <voxel_max x="0" y="1" z="0"/>
+  <voxels>
+    <voxel flags="1"><position x="0" y="0" z="0"/></voxel>
+    <voxel flags="1"><position x="0" y="1" z="0"/></voxel>
+  </voxels>
+  <surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </surfaces>
+  <buoyancy_surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </buoyancy_surfaces>
+  <logic_nodes>
+    <logic_node label="Axis WS" mode="0" type="1" description="Throttle axis" orientation="4"><position x="0" y="0" z="0"/></logic_node>
+    <logic_node label="Axis A/D" mode="0" type="1" description="Steering axis" orientation="4"><position x="0" y="0" z="0"/></logic_node>
+  </logic_nodes>
+</definition>

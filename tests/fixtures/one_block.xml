@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vehicle data_version="3" bodies_id="1">
+  <authors/>
+  <bodies>
+    <body unique_id="1">
+      <components>
+        <c>
+          <o sc="6,x,x,x,x,x,x">
+            <vp/>
+          </o>
+        </c>
+      </components>
+    </body>
+  </bodies>
+  <logic_node_links/>
+</vehicle>

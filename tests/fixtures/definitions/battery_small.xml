@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definition name="Small Battery" category="0" type="0" mass="15" value="1" flags="0" tags="power">
+  <tooltip_properties short_description="Small battery." description="One electric output. Authored for swbuild, not copied from the game."/>
+  <voxel_min x="0" y="0" z="0"/>
+  <voxel_max x="0" y="0" z="0"/>
+  <voxels>
+    <voxel flags="1"><position x="0" y="0" z="0"/></voxel>
+  </voxels>
+  <surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </surfaces>
+  <buoyancy_surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </buoyancy_surfaces>
+  <logic_nodes>
+    <logic_node label="Electric" mode="0" type="4" description="Electricity out" orientation="0"><position x="0" y="0" z="0"/></logic_node>
+  </logic_nodes>
+</definition>

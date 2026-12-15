@@ -1,0 +1,6 @@
+id = 2
+name = "raft"
+title = "Raft with a flat deck"
+prompt = "Build a raft with a flat deck that is symmetric across X. Report the buoyancy estimate. See swbuild://docs/api."
+reference = "raft.py"
+skipped = false

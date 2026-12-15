@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definition name="Wheel Advanced 5" category="0" type="3" mass="40" value="1" flags="0" tags="wheel">
+  <tooltip_properties short_description="Advanced wheel, axle along X." description="Upright default omits r. Any other facing writes r. Authored for swbuild, not measured from the game."/>
+  <voxel_min x="-1" y="0" z="0"/>
+  <voxel_max x="1" y="0" z="0"/>
+  <voxels>
+    <voxel flags="1"><position x="0" y="0" z="0"/></voxel>
+    <voxel flags="1"><position x="1" y="0" z="0"/></voxel>
+    <voxel flags="1"><position x="-1" y="0" z="0"/></voxel>
+  </voxels>
+  <surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </surfaces>
+  <buoyancy_surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </buoyancy_surfaces>
+  <logic_nodes>
+    <logic_node label="Steering" mode="1" type="1" description="Steering" orientation="0"><position x="0" y="0" z="0"/></logic_node>
+  </logic_nodes>
+</definition>

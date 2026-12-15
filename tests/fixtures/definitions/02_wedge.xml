@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definition name="Wedge" category="0" type="0" mass="8" value="1" flags="0" tags="wedge">
+  <tooltip_properties short_description="1x1x1 wedge, symmetric across X." description="Full faces at -Y and +Z. The slope looks toward +Y/-Z. Authored footprint is one voxel."/>
+  <voxel_min x="0" y="0" z="0"/>
+  <voxel_max x="0" y="0" z="0"/>
+  <voxels>
+    <voxel flags="1"><position x="0" y="0" z="0"/></voxel>
+  </voxels>
+  <surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </surfaces>
+  <buoyancy_surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </buoyancy_surfaces>
+  <logic_nodes>
+
+  </logic_nodes>
+</definition>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vehicle data_version="3" bodies_id="1">
+  <authors/>
+  <bodies>
+    <body unique_id="1">
+      <components>
+        <c value="1" value="2">
+          <o sc="6,C,x,x,x,x,x" note="a&amp;b" script="line1
+	line2">
+            <vp y="1"/>
+            <seat_label text='say "hi"'/>
+          </o>
+        </c>
+      </components>
+    </body>
+  </bodies>
+  <logic_node_links/>
+</vehicle>

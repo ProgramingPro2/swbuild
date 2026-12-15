@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definition name="Small Electric Motor" category="0" type="2" mass="30" value="1" flags="0" tags="motor">
+  <tooltip_properties short_description="Small electric motor." description="Number throttle in, electric in, mechanical power out. Authored for swbuild."/>
+  <voxel_min x="0" y="0" z="0"/>
+  <voxel_max x="0" y="0" z="1"/>
+  <voxels>
+    <voxel flags="1"><position x="0" y="0" z="0"/></voxel>
+    <voxel flags="1"><position x="0" y="0" z="1"/></voxel>
+  </voxels>
+  <surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </surfaces>
+  <buoyancy_surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </buoyancy_surfaces>
+  <logic_nodes>
+    <logic_node label="Throttle" mode="1" type="1" description="Throttle" orientation="5"><position x="0" y="0" z="0"/></logic_node>
+    <logic_node label="Electric" mode="1" type="4" description="Electricity in" orientation="3"><position x="0" y="0" z="0"/></logic_node>
+    <logic_node label="Power" mode="0" type="2" description="Shaft" orientation="4"><position x="0" y="0" z="1"/></logic_node>
+  </logic_nodes>
+</definition>

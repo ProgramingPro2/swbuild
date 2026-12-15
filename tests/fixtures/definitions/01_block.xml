@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definition name="Block" category="0" type="0" mass="10" value="1" flags="0" tags="block">
+  <tooltip_properties short_description="Solid 1x1x1 block." description="A structural block. One voxel is 0.25 m."/>
+  <voxel_min x="0" y="0" z="0"/>
+  <voxel_max x="0" y="0" z="0"/>
+  <voxels>
+    <voxel flags="1"><position x="0" y="0" z="0"/></voxel>
+  </voxels>
+  <surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </surfaces>
+  <buoyancy_surfaces>
+    <surface orientation="0" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="1" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="2" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="3" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="4" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+    <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
+  </buoyancy_surfaces>
+  <logic_nodes>
+
+  </logic_nodes>
+</definition>

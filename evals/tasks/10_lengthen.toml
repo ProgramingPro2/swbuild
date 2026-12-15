@@ -1,0 +1,6 @@
+id = 10
+name = "lengthen"
+title = "Lengthen a hull and save under a new name"
+prompt = "Lengthen the hull by 2 voxels and save it as a new file. Do not modify the original. See swbuild://docs/api."
+reference = "lengthen.py"
+skipped = false

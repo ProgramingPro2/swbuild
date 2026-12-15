@@ -1,0 +1,61 @@
+[project]
+name = "swbuild"
+version = "0.1.0"
+description = "Python SDK and MCP server for designing Stormworks vehicles"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2,<3",
+]
+
+[project.optional-dependencies]
+game = []
+
+[project.scripts]
+swbuild = "swbuild.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["swbuild"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-m", "not game and not lua"]
+markers = [
+    "game: needs SWBUILD_ROM and a local vehicle corpus; skipped in CI",
+    "lua: needs SWBUILD_LUA_EDITOR, a checkout of the Pony IDE; skipped in CI",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["swbuild", "tests", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["swbuild"]
+
+[tool.ruff.lint.per-file-ignores]
+"swbuild/api/parts.py" = ["E501"]
+"swbuild/api/parts.pyi" = ["E501"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+include = ["swbuild", "evals"]
+exclude = ["**/__pycache__", ".venv"]
+reportMissingTypeStubs = false

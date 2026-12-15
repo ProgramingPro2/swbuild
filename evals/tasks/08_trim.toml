@@ -1,0 +1,6 @@
+id = 8
+name = "trim"
+title = "Delete a block and keep unrelated wires"
+prompt = "Remove the block at (5, 0, 0) and keep wires that did not touch it. See swbuild://docs/api."
+reference = "trim.py"
+skipped = false

@@ -1,0 +1,6 @@
+id = 7
+name = "bow"
+title = "Wedge bow without moving the seat"
+prompt = "Add a wedge bow on +Z. Do not move the seat at (0, 1, 2). See swbuild://docs/api."
+reference = "bow.py"
+skipped = false

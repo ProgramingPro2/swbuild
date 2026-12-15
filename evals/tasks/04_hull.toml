@@ -1,0 +1,6 @@
+id = 4
+name = "hull"
+title = "Symmetric hull inside a beam box"
+prompt = "Build a symmetric hull from a station profile. Keep the beam within x = -2..2 and z = 0..8. See swbuild://docs/api."
+reference = "hull.py"
+skipped = false

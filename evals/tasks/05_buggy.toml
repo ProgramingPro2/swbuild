@@ -1,0 +1,6 @@
+id = 5
+name = "buggy"
+title = "Four-wheel buggy with front steering"
+prompt = "Build a four-wheel buggy. Wire steering to the front wheels only. See swbuild://examples/buggy."
+reference = "buggy.py"
+skipped = false
