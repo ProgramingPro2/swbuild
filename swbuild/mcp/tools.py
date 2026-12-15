@@ -107,7 +107,7 @@ def register_edit_tools(server: MCPServer, session: Session) -> None:
 
     @server.tool()
     def wire(src: str, dst: str) -> CallToolResult:
-        """Link ``src`` to ``dst``. Each is ``handle.port``, for example ``pilot_seat.axis_ws``.
+        """Link ``src`` to ``dst``. Each is ``handle.port``, for example ``pilot_seat.axis_2``.
 
         Direction and type are checked. A bad port does not append.
         """
@@ -168,6 +168,11 @@ def register_edit_tools(server: MCPServer, session: Session) -> None:
     def search_parts(query: str = "", limit: int = 10, offset: int = 0) -> CallToolResult:
         """Page through the catalog. ``query`` matches the id or the title.
 
+        Read swbuild://guides/build, swbuild://guides/drive, and
+        swbuild://guides/hull before placing a drive or a hull.
+        swbuild://parts/{id} is the generated definition page when
+        ``.local/parts`` has been built.
+
         ``limit`` and ``offset`` select the page. Mass is the definition mass.
         Size is the voxel span (0.25 m per voxel).
         """
@@ -198,7 +203,18 @@ def register_edit_tools(server: MCPServer, session: Session) -> None:
             [],
             None,
             views=(),
-            extra={"parts": page, "total": len(matches), "limit": limit, "offset": offset},
+            extra={
+                "parts": page,
+                "total": len(matches),
+                "limit": limit,
+                "offset": offset,
+                "guides": [
+                    "swbuild://guides/build",
+                    "swbuild://guides/drive",
+                    "swbuild://guides/hull",
+                ],
+                "part_page": "swbuild://parts/{id}",
+            },
         )
 
     @server.tool()

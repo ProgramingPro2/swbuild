@@ -1,6 +1,6 @@
 id = 3
 name = "boat"
-title = "Seat, motor, throttle wire, bow at +Z"
-prompt = "Build a boat with a seat facing north, a motor, and a throttle wire. The bow is toward +Z. See swbuild://examples/skiff."
+title = "Seat, motor, battery, propeller, bow at +Z"
+prompt = "Build a boat with a seat facing north, a motor, a battery, and a propeller. Wire seat Axis 2 to the motor throttle, wire the battery to the motor electric port, and pipe the motor RPS to the propeller. The bow is toward +Z."
 reference = "boat.py"
 skipped = false

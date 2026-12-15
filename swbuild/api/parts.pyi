@@ -104,7 +104,7 @@ class SmallElectricMotor(PartToken):
 
     Small electric motor.
 
-    Number throttle in, electric in, mechanical power out. Authored for swbuild.
+    Number throttle in, electric in, RPS power out. Authored for swbuild.
 
     Mass: 30.0 (definition units, not kilograms).
     Positions are voxels (0.25 m). Default facing is NORTH_UP.
@@ -114,7 +114,31 @@ class SmallElectricMotor(PartToken):
     Ports (part-space voxels, 0.25 m):
     - throttle: number in, label 'Throttle', at (0, 0, 0)
     - electric: electric in, label 'Electric', at (0, 0, 0)
-    - power: power out, label 'Power', at (0, 0, 1)
+    - rps: power out, label 'RPS', at (0, 0, 1)
+    """
+
+    definition: ClassVar[PartDef]
+    id: ClassVar[str]
+    title: ClassVar[str]
+    summary: ClassVar[str]
+    description: ClassVar[str]
+    mass: ClassVar[float]
+    surface_count: ClassVar[int]
+
+class Propeller(PartToken):
+    """Propeller.
+
+    Propeller.
+
+    Mechanical power in on RPS. Authored for swbuild, not copied from the game.
+
+    Mass: 8.0 (definition units, not kilograms).
+    Positions are voxels (0.25 m). Default facing is NORTH_UP.
+    Default paint is C2C3C7 on every surface when paint is omitted.
+    Surfaces: 1.
+
+    Ports (part-space voxels, 0.25 m):
+    - rps: power in, label 'RPS', at (0, 0, 0)
     """
 
     definition: ClassVar[PartDef]
@@ -130,7 +154,7 @@ class PilotSeat(PartToken):
 
     Pilot seat with two number outputs.
 
-    Axis WS is the throttle output. Axis A/D is the steering output. Authored for swbuild.
+    Axis 2 is the W/S throttle output at local voxel (1, 1, 2). Axis A/D is the steering output. Authored for swbuild.
 
     Mass: 20.0 (definition units, not kilograms).
     Positions are voxels (0.25 m). Default facing is NORTH_UP.
@@ -138,7 +162,7 @@ class PilotSeat(PartToken):
     Surfaces: 6.
 
     Ports (part-space voxels, 0.25 m):
-    - axis_ws: number out, label 'Axis WS', at (0, 0, 0)
+    - axis_2: number out, label 'Axis 2', at (1, 1, 2)
     - axis_a_d: number out, label 'Axis A/D', at (0, 0, 0)
     """
 

@@ -88,12 +88,12 @@ def import_directory(path: Path) -> list[PartDef]:
     return [load_definition(item) for item in files]
 
 
-def import_rom(root: Path | None = None) -> list[PartDef]:
-    """Load definitions from ``SWBUILD_ROM`` or ``root``.
+def definitions_dir(root: Path | None = None) -> Path:
+    """Definitions directory from ``root`` or ``SWBUILD_ROM``.
 
     Accepts an install root (``rom/data/definitions`` underneath) or the
     definitions directory itself. Raises ``CatalogError`` when the variable
-    is unset and ``root`` is omitted. Not used by CI.
+    is unset and ``root`` is omitted.
     """
     chosen = root
     if chosen is None:
@@ -107,6 +107,16 @@ def import_rom(root: Path | None = None) -> list[PartDef]:
     folder = direct if direct.is_dir() else chosen
     if not folder.is_dir():
         raise CatalogError(f"no definitions directory at {chosen}")
+    return folder
+
+
+def import_rom(root: Path | None = None) -> list[PartDef]:
+    """Load ``common.txt`` definitions from ``SWBUILD_ROM`` or ``root``.
+
+    See ``definitions_dir`` for the path. Ids outside ``common.txt`` are
+    dropped. Not used by CI.
+    """
+    folder = definitions_dir(root)
     allowed = common_ids()
     return [part for part in import_directory(folder) if part.id in allowed]
 
@@ -124,11 +134,16 @@ def part_from_element(part_id: str, root: Element) -> PartDef:
         description = tooltip.attr("description") or summary
     kind_text = root.attr("type") or "0"
     mass_text = root.attr("mass") or "0"
+    category_text = root.attr("category")
     try:
         kind = int(kind_text)
         mass = float(mass_text)
+        if category_text is None or category_text.strip() == "":
+            category = None
+        else:
+            category = int(category_text)
     except ValueError as exc:
-        raise CatalogError(f"{part_id}: bad type or mass") from exc
+        raise CatalogError(f"{part_id}: bad type, mass, or category") from exc
     child_name = root.attr("child_name") or ""
     child = None
     if child_name:
@@ -151,6 +166,7 @@ def part_from_element(part_id: str, root: Element) -> PartDef:
         ports=tuple(_ports(root)),
         child=child,
         props=props,
+        category=category,
     )
 
 

@@ -12,8 +12,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from swbuild.api.parts import CATALOG
+from swbuild.core.geom import world_voxel
 from swbuild.core.load import load_xml
-from swbuild.core.model import Component, NodeType, Vehicle
+from swbuild.core.model import Component, NodeType, Vehicle, assumed_rotation
 from swbuild.core.orient import Orientation
 from swbuild.feedback.stats import stats
 from swbuild.validate.checks import check
@@ -148,22 +150,57 @@ def _raft(model: Vehicle, context: EvalContext) -> bool:
     return (not off_deck) and mirrored and below > 0 and measured == below
 
 
+def _catalog_port_voxel(component: Component, attr: str) -> tuple[int, int, int] | None:
+    """Vehicle voxel of one catalog port. None when the part or port is unknown."""
+    token = CATALOG.get(component.definition_id)
+    if token is None:
+        return None
+    port = next((item for item in token.definition.ports if item.attr == attr), None)
+    if port is None:
+        return None
+    return world_voxel(
+        component.origin,
+        assumed_rotation(component),
+        component.mirror,
+        port.position,
+    )
+
+
 def _boat(model: Vehicle, context: EvalContext) -> bool:
     del context
     components = _components(model)
-    seats = [item for item in components if item.definition_id == "seat_pilot"]
+    seats = [item for item in components if item.definition_id == "seat"]
     motors = [item for item in components if item.definition_id == "motor_small"]
     if len(seats) != 1 or len(motors) != 1:
         return False
     seat = seats[0]
     motor = motors[0]
     facing = isinstance(seat.rotation, Orientation) and seat.rotation is Orientation.NORTH_UP
-    linked = any(
-        link.type is NodeType.NUMBER and link.a == seat.origin and link.b == motor.origin
-        for link in model.links
+    seat_voxel = _catalog_port_voxel(seat, "axis_2")
+    motor_voxel = _catalog_port_voxel(motor, "throttle")
+    linked = (
+        seat_voxel is not None
+        and motor_voxel is not None
+        and any(
+            link.type is NodeType.NUMBER and link.a == seat_voxel and link.b == motor_voxel
+            for link in model.links
+        )
+    )
+    propellers = [item for item in components if item.definition_id == "propeller"]
+    if len(propellers) != 1:
+        return False
+    motor_rps = _catalog_port_voxel(motor, "rps")
+    prop_rps = _catalog_port_voxel(propellers[0], "rps")
+    piped = (
+        motor_rps is not None
+        and prop_rps is not None
+        and any(
+            link.type is NodeType.POWER and link.a == motor_rps and link.b == prop_rps
+            for link in model.links
+        )
     )
     bow = motor.origin[2] > seat.origin[2]
-    return facing and linked and bow
+    return facing and linked and bow and piped
 
 
 def _hull(model: Vehicle, context: EvalContext) -> bool:
@@ -208,8 +245,8 @@ def _repaint(model: Vehicle, context: EvalContext) -> bool:
         return False
     if _ids(before) != _ids(model):
         return False
-    before_seat = next(item for item in _components(before) if item.definition_id == "seat_pilot")
-    after_seat = next(item for item in _components(model) if item.definition_id == "seat_pilot")
+    before_seat = next(item for item in _components(before) if item.definition_id == "seat")
+    after_seat = next(item for item in _components(model) if item.definition_id == "seat")
     if after_seat.origin != before_seat.origin:
         return False
     if after_seat.paint.surfaces != before_seat.paint.surfaces:
@@ -235,8 +272,8 @@ def _bow(model: Vehicle, context: EvalContext) -> bool:
     before = _before(context, "bow_before.xml")
     if not _marker(model, "keep-bow"):
         return False
-    before_seats = [item for item in _components(before) if item.definition_id == "seat_pilot"]
-    seats = [item for item in _components(model) if item.definition_id == "seat_pilot"]
+    before_seats = [item for item in _components(before) if item.definition_id == "seat"]
+    seats = [item for item in _components(model) if item.definition_id == "seat"]
     if len(before_seats) != 1 or len(seats) != 1:
         return False
     if seats[0].origin != before_seats[0].origin:

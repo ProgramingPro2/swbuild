@@ -18,7 +18,9 @@ def test_array_box_mirror_wire_and_dangling_comment() -> None:
         vehicle.place(parts.Pyramid, at=(3, 0, 0))
     seat = vehicle.place(parts.PilotSeat, at=(0, 2, 0))
     motor = vehicle.place(parts.SmallElectricMotor, at=(0, 2, 4))
-    vehicle.wire(seat.axis_ws, motor.throttle)
+    propeller = vehicle.place(parts.Propeller, at=(0, 2, 8))
+    vehicle.wire(seat.axis_2, motor.throttle)
+    vehicle.pipe(motor.rps, propeller.rps)
     vehicle.model.links.append(
         Link(type=NodeType.NUMBER, a=(9, 9, 9), b=(8, 8, 8), source_file="x.py", source_line=1)
     )
@@ -27,6 +29,7 @@ def test_array_box_mirror_wire_and_dangling_comment() -> None:
     assert "v.box" in script
     assert "v.mirror" in script
     assert "v.wire(" in script
+    assert "v.pipe(" in script
     assert "# dangling link number (9, 9, 9) -> (8, 8, 8)" in script
     rebuilt = replay_script(script)
     assert rebuilt is not None

@@ -137,9 +137,9 @@ class Vehicle:
     is ``NORTH_UP``. The default paint is ``C2C3C7``.
 
     ``save`` writes ``<project>/drafts/<name>/<revision>.xml``. It does not
-    write the Stormworks vehicles folder. A bad port name raises
-    ``AttributeError``. A bad wire, a non-unit ``box``, or a bad mirror axis
-    raises ``ValueError``.
+    write the Stormworks vehicles folder.     A bad port name raises
+    ``AttributeError``. A bad wire, a bad pipe, a non-unit ``box``, or a bad
+    mirror axis raises ``ValueError``.
     """
 
     def __init__(self, name: str) -> None:
@@ -378,9 +378,11 @@ class Vehicle:
     def wire(self, source: PortEnd, dest: PortEnd) -> None:
         """Link ``source`` (output) to ``dest`` (input) of the same node type.
 
-        Power, fluid, and electric may also touch without a link; this call
-        still writes the link. Raises ``ValueError`` when the direction or the
-        type does not match. Voxels are 0.25 m.
+        This is the call for bool, number, and electric signals. Power and
+        fluid may use ``pipe`` instead. Power, fluid, and electric may also
+        touch without a link; this call still writes the link. Raises
+        ``ValueError`` when the direction or the type does not match. Voxels
+        are 0.25 m.
         """
         if source.direction is not Direction.OUT or dest.direction is not Direction.IN:
             raise ValueError(
@@ -394,6 +396,35 @@ class Vehicle:
                 f"{dest.handle.name}.{dest.attr}: "
                 f"{source.type.name.lower()} output to {dest.type.name.lower()} input"
             )
+        self._add_link(source, dest)
+
+    def pipe(self, source: PortEnd, dest: PortEnd) -> None:
+        """Link two power ports or two fluid ports. This is the shaft or pipe.
+
+        Node type 2 is power and type 3 is fluid. A number pair or a bool pair
+        raises ``ValueError``. When the directions differ, the output comes
+        first. Two inputs of the same power or fluid type are allowed, because
+        those definitions mark both ends as inputs. Voxels are 0.25 m.
+        """
+        if source.type is not dest.type:
+            raise ValueError(
+                f"pipe {source.handle.name}.{source.attr} -> "
+                f"{dest.handle.name}.{dest.attr}: "
+                f"{source.type.name.lower()} to {dest.type.name.lower()}"
+            )
+        if source.type is not NodeType.POWER and source.type is not NodeType.FLUID:
+            raise ValueError(f"pipe joins power or fluid, not {source.type.name.lower()}")
+        crossed = source.direction is not dest.direction
+        ordered = source.direction is Direction.OUT and dest.direction is Direction.IN
+        if crossed and not ordered:
+            raise ValueError(
+                f"pipe {source.handle.name}.{source.attr} -> "
+                f"{dest.handle.name}.{dest.attr}: "
+                f"{source.direction.value} to {dest.direction.value}"
+            )
+        self._add_link(source, dest)
+
+    def _add_link(self, source: PortEnd, dest: PortEnd) -> None:
         filename, line = _call_site()
         link = Link(
             type=source.type,

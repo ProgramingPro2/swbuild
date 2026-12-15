@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from examples.buggy import build as build_buggy
+from examples.electric_skiff import build as build_electric_skiff
 from examples.hull import build as build_hull
 from examples.skiff import build as build_skiff
 
@@ -17,6 +18,8 @@ from swbuild.catalog.import_defs import import_directory, import_rom
 from swbuild.catalog.schema import Direction, PartDef, PortDef
 from swbuild.core.model import NodeType
 from swbuild.core.orient import Orientation
+from swbuild.validate.checks import check
+from swbuild.validate.report import Severity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,13 +96,51 @@ def test_wire_checks_direction_and_type() -> None:
     with pytest.raises(AttributeError, match="not_a_port"):
         _ = seat.not_a_port
     with pytest.raises(ValueError, match="out to out"):
-        vehicle.wire(seat.axis_ws, seat.axis_a_d)
+        vehicle.wire(seat.axis_2, seat.axis_a_d)
     with pytest.raises(ValueError, match="power output to number input"):
-        vehicle.wire(motor.power, motor.throttle)
-    vehicle.wire(seat.axis_ws, motor.throttle)
+        vehicle.wire(motor.rps, motor.throttle)
+    vehicle.wire(seat.axis_2, motor.throttle)
     assert vehicle.model.links[0].type is NodeType.NUMBER
-    assert vehicle.model.links[0].a == (0, 0, 0)
+    assert vehicle.model.links[0].a == (1, 1, 2)
     assert vehicle.model.links[0].b == (0, 0, 2)
+
+
+def test_pipe_rejects_number_and_bool() -> None:
+    vehicle = Vehicle("pipe")
+    seat = vehicle.place(parts.PilotSeat)
+    motor = vehicle.place(parts.SmallElectricMotor, at=(0, 0, 3))
+    propeller = vehicle.place(parts.Propeller, at=(0, 0, 6))
+    with pytest.raises(ValueError, match="not number"):
+        vehicle.pipe(seat.axis_2, motor.throttle)
+    block = vehicle.place(parts.Block, at=(3, 0, 0))
+    other = vehicle.place(parts.Block, at=(4, 0, 0))
+    outgoing = PortDef(
+        label="On",
+        attr="on",
+        direction=Direction.OUT,
+        type=NodeType.BOOL,
+        position=(0, 0, 0),
+    )
+    incoming = PortDef(
+        label="On",
+        attr="on",
+        direction=Direction.IN,
+        type=NodeType.BOOL,
+        position=(0, 0, 0),
+    )
+    with pytest.raises(ValueError, match="not bool"):
+        vehicle.pipe(PortEnd(block, outgoing), PortEnd(other, incoming))
+    with pytest.raises(ValueError, match="in to out"):
+        vehicle.pipe(propeller.rps, motor.rps)
+    vehicle.pipe(motor.rps, propeller.rps)
+    assert vehicle.model.links[-1].type is NodeType.POWER
+
+
+def test_electric_skiff_has_no_errors() -> None:
+    vehicle = build_electric_skiff()
+    errors = [item for item in check(vehicle.model) if item.severity is Severity.ERROR]
+    assert errors == []
+    assert any(link.type is NodeType.POWER for link in vehicle.model.links)
 
 
 def test_array_group_and_paint() -> None:
@@ -144,14 +185,14 @@ def test_skiff_projection() -> None:
     assert {row[1][1] for row in blocks} == {0}
     assert {row[1][2] for row in blocks} == set(range(9))
     assert all(row[2] == "NORTH_UP" and row[3] and row[4] == 0 for row in blocks)
-    seat = next(row for row in rows if row[0] == "seat_pilot")
+    seat = next(row for row in rows if row[0] == "seat")
     motor = next(row for row in rows if row[0] == "motor_small")
     assert seat[1:] == ((0, 1, 2), "NORTH_UP", True, 0)
     assert motor[1:] == ((0, 1, 6), "NORTH_UP", True, 0)
     assert len(vehicle.model.links) == 1
     link = vehicle.model.links[0]
     assert link.type is NodeType.NUMBER
-    assert (link.a, link.b) == ((0, 1, 2), (0, 1, 6))
+    assert (link.a, link.b) == ((1, 2, 4), (0, 1, 6))
 
 
 def test_hull_projection() -> None:
@@ -160,7 +201,7 @@ def test_hull_projection() -> None:
     assert len(rows) == 336
     wedges = [row[1] for row in rows if row[0] == "02_wedge"]
     assert set(wedges) == {(-2, 2, 3), (-1, 2, 3), (0, 2, 3), (1, 2, 3), (2, 2, 3)}
-    seat = next(row for row in rows if row[0] == "seat_pilot")
+    seat = next(row for row in rows if row[0] == "seat")
     assert seat[1:] == ((0, 3, 8), "NORTH_UP", True, 0)
     assert any("non-standard beam slope" in warning for warning in vehicle.warnings)
     assert any("non-standard deck slope" in warning for warning in vehicle.warnings)
@@ -210,6 +251,9 @@ def test_missing_handle_and_port_raise() -> None:
 def test_role_predicates_use_exact_ids() -> None:
     assert parts.PilotSeat.definition.is_seat()
     assert parts.SmallElectricMotor.definition.is_motor()
+    assert parts.Propeller.definition.is_propeller()
+    assert parts.Propeller.id == "propeller"
+    assert parts.WheelAdvanced5.definition.is_powered_wheel() is False
     assert parts.WheelAdvanced5.definition.omits_default_r()
     trick = PartDef(
         id="not_a_role",

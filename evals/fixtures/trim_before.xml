@@ -4,8 +4,10 @@
   <bodies>
     <body unique_id="1">
       <components>
-        <c d="seat_pilot"><o note="keep-trim" sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp/></o></c>
+        <c d="seat"><o note="keep-trim" sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp/></o></c>
         <c d="motor_small"><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp z="3"/></o></c>
+        <c d="battery_small"><o sc="1,C2C3C7"><vp x="2"/></o></c>
+        <c d="propeller"><o sc="1,C2C3C7"><vp z="6"/></o></c>
         <c><o sc="6,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7,C2C3C7"><vp x="5"/></o></c>
       </components>
     </body>
@@ -18,6 +20,14 @@
     <logic_node_link type="1">
       <voxel_pos_0 x="5"/>
       <voxel_pos_1/>
+    </logic_node_link>
+    <logic_node_link type="4">
+      <voxel_pos_0 x="2"/>
+      <voxel_pos_1 z="3"/>
+    </logic_node_link>
+    <logic_node_link type="2">
+      <voxel_pos_0 z="4"/>
+      <voxel_pos_1 z="6"/>
     </logic_node_link>
   </logic_node_links>
 </vehicle>

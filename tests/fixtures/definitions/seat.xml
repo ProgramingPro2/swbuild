@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <definition name="Pilot Seat" category="0" type="1" mass="20" value="1" flags="0" tags="seat">
-  <tooltip_properties short_description="Pilot seat with two number outputs." description="Axis WS is the throttle output. Axis A/D is the steering output. Authored for swbuild."/>
+  <tooltip_properties short_description="Pilot seat with two number outputs." description="Axis 2 is the W/S throttle output at local voxel (1, 1, 2). Axis A/D is the steering output. Authored for swbuild."/>
   <voxel_min x="0" y="0" z="0"/>
   <voxel_max x="0" y="1" z="0"/>
   <voxels>
@@ -24,7 +24,7 @@
     <surface orientation="5" shape="1" rotation="0" trans_type="0"><position x="0" y="0" z="0"/></surface>
   </buoyancy_surfaces>
   <logic_nodes>
-    <logic_node label="Axis WS" mode="0" type="1" description="Throttle axis" orientation="4"><position x="0" y="0" z="0"/></logic_node>
+    <logic_node label="Axis 2" mode="0" type="1" description="Throttle axis. W/S, from -1 to 1." orientation="4"><position x="1" y="1" z="2"/></logic_node>
     <logic_node label="Axis A/D" mode="0" type="1" description="Steering axis" orientation="4"><position x="0" y="0" z="0"/></logic_node>
   </logic_nodes>
 </definition>

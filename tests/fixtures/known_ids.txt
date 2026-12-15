@@ -1,0 +1,13 @@
+# Definition ids the fixture catalog may write into a vehicle.
+# A missing d on a version-3 component is 01_block.
+# Each stem is a real definitions filename. Default tests read this list
+# and do not open a game install.
+
+01_block
+02_wedge
+03_pyramid
+battery_small
+motor_small
+propeller
+seat
+wheel_advanced_5

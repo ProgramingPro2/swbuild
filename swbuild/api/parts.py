@@ -127,7 +127,7 @@ _CATALOG: dict[str, PartDef] = {
         id='motor_small',
         title='Small Electric Motor',
         summary='Small electric motor.',
-        description='Number throttle in, electric in, mechanical power out. Authored for swbuild.',
+        description='Number throttle in, electric in, RPS power out. Authored for swbuild.',
         mass=30.0,
         kind=2,
         voxels=(
@@ -153,16 +153,38 @@ _CATALOG: dict[str, PartDef] = {
         ports=(
             PortDef(label='Throttle', attr='throttle', direction=Direction.IN, type=NodeType.NUMBER, position=(0, 0, 0), orientation=5, description='Throttle'),
             PortDef(label='Electric', attr='electric', direction=Direction.IN, type=NodeType.ELECTRIC, position=(0, 0, 0), orientation=3, description='Electricity in'),
-            PortDef(label='Power', attr='power', direction=Direction.OUT, type=NodeType.POWER, position=(0, 0, 1), orientation=4, description='Shaft'),
+            PortDef(label='RPS', attr='rps', direction=Direction.OUT, type=NodeType.POWER, position=(0, 0, 1), orientation=4, description='Shaft'),
         ),
         child=None,
         props=(),
     ),
-    'seat_pilot': PartDef(
-        id='seat_pilot',
+    'propeller': PartDef(
+        id='propeller',
+        title='Propeller',
+        summary='Propeller.',
+        description='Mechanical power in on RPS. Authored for swbuild, not copied from the game.',
+        mass=8.0,
+        kind=2,
+        voxels=(
+            Voxel(position=(0, 0, 0), flags=1),
+        ),
+        surfaces=(
+            Surface(position=(0, 0, 0), orientation=0, shape=1, rotation=0, trans_type=0),
+        ),
+        buoyancy_surfaces=(
+            Surface(position=(0, 0, 0), orientation=0, shape=1, rotation=0, trans_type=0),
+        ),
+        ports=(
+            PortDef(label='RPS', attr='rps', direction=Direction.IN, type=NodeType.POWER, position=(0, 0, 0), orientation=4, description='Shaft in'),
+        ),
+        child=None,
+        props=(),
+    ),
+    'seat': PartDef(
+        id='seat',
         title='Pilot Seat',
         summary='Pilot seat with two number outputs.',
-        description='Axis WS is the throttle output. Axis A/D is the steering output. Authored for swbuild.',
+        description='Axis 2 is the W/S throttle output at local voxel (1, 1, 2). Axis A/D is the steering output. Authored for swbuild.',
         mass=20.0,
         kind=1,
         voxels=(
@@ -186,7 +208,7 @@ _CATALOG: dict[str, PartDef] = {
             Surface(position=(0, 0, 0), orientation=5, shape=1, rotation=0, trans_type=0),
         ),
         ports=(
-            PortDef(label='Axis WS', attr='axis_ws', direction=Direction.OUT, type=NodeType.NUMBER, position=(0, 0, 0), orientation=4, description='Throttle axis'),
+            PortDef(label='Axis 2', attr='axis_2', direction=Direction.OUT, type=NodeType.NUMBER, position=(1, 1, 2), orientation=4, description='Throttle axis. W/S, from -1 to 1.'),
             PortDef(label='Axis A/D', attr='axis_a_d', direction=Direction.OUT, type=NodeType.NUMBER, position=(0, 0, 0), orientation=4, description='Steering axis'),
         ),
         child=None,
@@ -322,7 +344,7 @@ class SmallElectricMotor(PartToken):
 
     Small electric motor.
 
-    Number throttle in, electric in, mechanical power out. Authored for swbuild.
+    Number throttle in, electric in, RPS power out. Authored for swbuild.
 
     Mass: 30.0 (definition units, not kilograms).
     Positions are voxels (0.25 m). Default facing is NORTH_UP.
@@ -332,23 +354,47 @@ class SmallElectricMotor(PartToken):
     Ports (part-space voxels, 0.25 m):
     - throttle: number in, label 'Throttle', at (0, 0, 0)
     - electric: electric in, label 'Electric', at (0, 0, 0)
-    - power: power out, label 'Power', at (0, 0, 1)
+    - rps: power out, label 'RPS', at (0, 0, 1)
     """
 
     definition: ClassVar[PartDef] = _CATALOG['motor_small']
     id: ClassVar[str] = 'motor_small'
     title: ClassVar[str] = 'Small Electric Motor'
     summary: ClassVar[str] = 'Small electric motor.'
-    description: ClassVar[str] = 'Number throttle in, electric in, mechanical power out. Authored for swbuild.'
+    description: ClassVar[str] = 'Number throttle in, electric in, RPS power out. Authored for swbuild.'
     mass: ClassVar[float] = 30.0
     surface_count: ClassVar[int] = 6
+
+class Propeller(PartToken):
+    """Propeller.
+
+    Propeller.
+
+    Mechanical power in on RPS. Authored for swbuild, not copied from the game.
+
+    Mass: 8.0 (definition units, not kilograms).
+    Positions are voxels (0.25 m). Default facing is NORTH_UP.
+    Default paint is C2C3C7 on every surface when paint is omitted.
+    Surfaces: 1.
+
+    Ports (part-space voxels, 0.25 m):
+    - rps: power in, label 'RPS', at (0, 0, 0)
+    """
+
+    definition: ClassVar[PartDef] = _CATALOG['propeller']
+    id: ClassVar[str] = 'propeller'
+    title: ClassVar[str] = 'Propeller'
+    summary: ClassVar[str] = 'Propeller.'
+    description: ClassVar[str] = 'Mechanical power in on RPS. Authored for swbuild, not copied from the game.'
+    mass: ClassVar[float] = 8.0
+    surface_count: ClassVar[int] = 1
 
 class PilotSeat(PartToken):
     """Pilot Seat.
 
     Pilot seat with two number outputs.
 
-    Axis WS is the throttle output. Axis A/D is the steering output. Authored for swbuild.
+    Axis 2 is the W/S throttle output at local voxel (1, 1, 2). Axis A/D is the steering output. Authored for swbuild.
 
     Mass: 20.0 (definition units, not kilograms).
     Positions are voxels (0.25 m). Default facing is NORTH_UP.
@@ -356,15 +402,15 @@ class PilotSeat(PartToken):
     Surfaces: 6.
 
     Ports (part-space voxels, 0.25 m):
-    - axis_ws: number out, label 'Axis WS', at (0, 0, 0)
+    - axis_2: number out, label 'Axis 2', at (1, 1, 2)
     - axis_a_d: number out, label 'Axis A/D', at (0, 0, 0)
     """
 
-    definition: ClassVar[PartDef] = _CATALOG['seat_pilot']
-    id: ClassVar[str] = 'seat_pilot'
+    definition: ClassVar[PartDef] = _CATALOG['seat']
+    id: ClassVar[str] = 'seat'
     title: ClassVar[str] = 'Pilot Seat'
     summary: ClassVar[str] = 'Pilot seat with two number outputs.'
-    description: ClassVar[str] = 'Axis WS is the throttle output. Axis A/D is the steering output. Authored for swbuild.'
+    description: ClassVar[str] = 'Axis 2 is the W/S throttle output at local voxel (1, 1, 2). Axis A/D is the steering output. Authored for swbuild.'
     mass: ClassVar[float] = 20.0
     surface_count: ClassVar[int] = 6
 
@@ -398,7 +444,8 @@ CATALOG: dict[str, type[PartToken]] = {
     '03_pyramid': Pyramid,
     'battery_small': SmallBattery,
     'motor_small': SmallElectricMotor,
-    'seat_pilot': PilotSeat,
+    'propeller': Propeller,
+    'seat': PilotSeat,
     'wheel_advanced_5': WheelAdvanced5,
 }
 

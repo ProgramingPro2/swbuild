@@ -25,7 +25,11 @@ from swbuild.mcp.tools import register_edit_tools
 from swbuild.runner.sandbox import RunResult, run
 from swbuild.validate.report import Diagnostic, Severity
 
-_EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
+_ROOT = Path(__file__).resolve().parents[2]
+_EXAMPLES = _ROOT / "examples"
+_GUIDES = Path(__file__).resolve().parents[1] / "guides"
+_PART_PAGES = _ROOT / ".local" / "parts"
+_GUIDE_NAMES = frozenset({"build", "drive", "hull"})
 
 
 def build_server() -> MCPServer:
@@ -143,9 +147,33 @@ def build_server() -> MCPServer:
             f"{part.description}\n"
         )
 
+    @server.resource("swbuild://guides/{name}", mime_type="text/markdown")
+    def guide(name: str) -> str:
+        """Grid, drive, and hull notes. ``name`` is ``build``, ``drive``, or ``hull``."""
+        if name not in _GUIDE_NAMES:
+            raise ValueError(f"unknown guide {name!r}")
+        return (_GUIDES / f"{name}.md").read_text(encoding="utf-8")
+
+    @server.resource("swbuild://parts/{part_id}", mime_type="text/markdown")
+    def part_page(part_id: str) -> str:
+        """A generated definition page from ``.local/parts``, when that file exists."""
+        if not single_segment(part_id):
+            raise ValueError(f"part id {part_id!r} must be a single path segment")
+        path = (_PART_PAGES / f"{part_id}.md").resolve()
+        root = _PART_PAGES.resolve()
+        if not path.is_relative_to(root):
+            raise ValueError(f"part id {part_id!r} must be a single path segment")
+        if not path.is_file():
+            return (
+                f"No generated page for {part_id}.\n"
+                "Set SWBUILD_ROM and run: uv run python -m swbuild.catalog.parts_lib\n"
+                "Pages are written to .local/parts/ and are not in git.\n"
+            )
+        return path.read_text(encoding="utf-8")
+
     @server.resource("swbuild://examples/{name}", mime_type="text/x-python")
     def example(name: str) -> str:
-        """An example script. ``name`` is ``skiff``, ``hull``, or ``buggy``."""
+        """An example script. ``name`` is ``skiff``, ``electric_skiff``, ``hull``, or ``buggy``."""
         if not single_segment(name):
             raise ValueError(f"example name {name!r} must be a single path segment")
         path = _EXAMPLES / f"{name}.py"
@@ -170,7 +198,9 @@ def _instructions() -> str:
     return (
         "Design a Stormworks vehicle in Python with swbuild. "
         "Positions are voxels (0.25 m). Call run_build with a script. "
-        "Read swbuild://docs/api and swbuild://examples/skiff before writing. "
+        "Read swbuild://docs/api, swbuild://guides/build, swbuild://guides/drive, "
+        "swbuild://guides/hull, and swbuild://examples/skiff before writing. "
+        "swbuild://parts/{id} is the generated definition page. "
         "run_build executes the script."
     )
 

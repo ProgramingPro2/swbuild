@@ -56,12 +56,12 @@ class PortEnd:
 
     @property
     def label(self) -> str:
-        """The definition label, for example ``Axis WS``."""
+        """The definition label, for example ``Axis 2``."""
         return self.port.label
 
     @property
     def attr(self) -> str:
-        """The Python attribute name, for example ``axis_ws``."""
+        """The Python attribute name, for example ``axis_2``."""
         return self.port.attr
 
     @property
@@ -108,6 +108,14 @@ class PartHandle:
             setattr(self, port.attr, PortEnd(self, port))
 
     def __getattr__(self, name: str) -> PortEnd:
+        # review/simple-boat/simple_boat.py still calls the previous W/S name.
+        if name == "axis_ws":
+            try:
+                found = object.__getattribute__(self, "axis_2")
+            except AttributeError:
+                found = None
+            if isinstance(found, PortEnd):
+                return found
         if name.startswith("_"):
             raise AttributeError(name)
         try:

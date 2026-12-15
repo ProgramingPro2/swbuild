@@ -97,6 +97,7 @@ class PartDef:
     ports: tuple[PortDef, ...]
     child: ChildLink | None = None
     props: tuple[PropSpec, ...] = ()
+    category: int | None = None
 
     def physical_positions(self) -> tuple[tuple[int, int, int], ...]:
         """Voxels that occupy space. Flags bit 0 is physical; if none are, every voxel counts."""
@@ -116,12 +117,23 @@ class PartDef:
         return max(xs) - min(xs) == 0 and max(ys) - min(ys) == 0 and max(zs) - min(zs) == 0
 
     def is_seat(self) -> bool:
-        """True for the authored pilot seat id."""
-        return self.id == "seat_pilot"
+        """True for the pilot seat id ``seat`` (the game definition filename)."""
+        return self.id == "seat"
 
     def is_motor(self) -> bool:
         """True for the authored small electric motor id."""
         return self.id == "motor_small"
+
+    def is_propeller(self) -> bool:
+        """True when the definition id names a propeller."""
+        return "propeller" in self.id
+
+    def is_powered_wheel(self) -> bool:
+        """True for a wheel definition that has a mechanical power port."""
+        wheeled = self.id.startswith("wheel") or self.id.startswith("train_wheels")
+        if not wheeled:
+            return False
+        return any(port.type is NodeType.POWER for port in self.ports)
 
     def omits_default_r(self) -> bool:
         """True when an omitted ``r`` is the upright default for this part."""

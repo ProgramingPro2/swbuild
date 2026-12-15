@@ -7,6 +7,10 @@ on a part the API placed is an error except for a wheel (the upright default).
 Imported raw matrices and dangling links are warnings. One body is treated as
 connected. Component count errors at 131072 and warns at 100000; tests may
 pass a lower ``error_at`` or ``warn_at``.
+
+A motor with no number link on Throttle, no electric source, or no power path
+from its power port to a propeller or powered wheel is an error. Other
+unconnected power and fluid ports stay warnings.
 """
 
 from __future__ import annotations
@@ -64,6 +68,7 @@ def check(
     _links(findings, model, sites)
     _power_fluid(findings, model, sites)
     _seat_and_electric(findings, model, located, definitions, sites)
+    _motor_drive(findings, model, definitions, sites)
     _floating(findings, model, located, definitions)
     return findings
 
@@ -322,6 +327,8 @@ def _power_fluid(findings: list[Diagnostic], model: Vehicle, sites: list[_Site])
     for site in sites:
         if site.port.type not in watched:
             continue
+        if _motor_power(site):
+            continue
         if _shares_link(model, site):
             continue
         if _touches_opposite(sites, site):
@@ -379,6 +386,18 @@ def _seat_and_electric(
             continue
         if _electric_source(model, site, sites):
             continue
+        motor = _role(definitions.get(id(site.component)), "motor")
+        if motor:
+            findings.append(
+                _finding(
+                    Severity.ERROR,
+                    "electric",
+                    f"{site.component.definition_id} electric at {site.voxel} "
+                    "has no electric source",
+                    site.component,
+                )
+            )
+            continue
         findings.append(
             _finding(
                 Severity.WARNING,
@@ -387,6 +406,39 @@ def _seat_and_electric(
                 site.component,
             )
         )
+
+
+def _motor_drive(
+    findings: list[Diagnostic],
+    model: Vehicle,
+    definitions: dict[int, PartDef | None],
+    sites: list[_Site],
+) -> None:
+    for site in sites:
+        part = definitions.get(id(site.component))
+        if part is None or not part.is_motor():
+            continue
+        if site.port.is_throttle() and not _has_typed_link(model, site.voxel, NodeType.NUMBER):
+            findings.append(
+                _finding(
+                    Severity.ERROR,
+                    "motor_throttle",
+                    f"{site.component.definition_id} throttle at {site.voxel} has no number link",
+                    site.component,
+                )
+            )
+        if site.port.type is NodeType.POWER and not _power_reaches_drive(
+            model, sites, site, definitions
+        ):
+            findings.append(
+                _finding(
+                    Severity.ERROR,
+                    "motor_shaft",
+                    f"{site.component.definition_id} {site.port.label} at {site.voxel} "
+                    "is not piped to a propeller or powered wheel",
+                    site.component,
+                )
+            )
 
 
 def _floating(
@@ -521,6 +573,61 @@ def _electric_source(model: Vehicle, site: _Site, sites: list[_Site]) -> bool:
         if other.port.type is not NodeType.ELECTRIC or other.port.direction is not Direction.OUT:
             continue
         if _manhattan(site.voxel, other.voxel) <= 1:
+            return True
+    return False
+
+
+def _motor_power(site: _Site) -> bool:
+    token = CATALOG.get(site.component.definition_id)
+    if token is None:
+        return False
+    return token.definition.is_motor() and site.port.type is NodeType.POWER
+
+
+def _has_typed_link(model: Vehicle, voxel: Vec3, node_type: NodeType) -> bool:
+    for link in model.links:
+        if link.type is not node_type:
+            continue
+        if link.a == voxel and link.b != voxel:
+            return True
+        if link.b == voxel and link.a != voxel:
+            return True
+    return False
+
+
+def _power_reaches_drive(
+    model: Vehicle,
+    sites: list[_Site],
+    start: _Site,
+    definitions: dict[int, PartDef | None],
+) -> bool:
+    """True when ``start`` can reach a propeller or powered-wheel power port."""
+    power = [site for site in sites if site.port.type is NodeType.POWER]
+    seen = {id(start)}
+    stack = [start]
+    while stack:
+        current = stack.pop()
+        if current is not start:
+            part = definitions.get(id(current.component))
+            if part is not None and (part.is_propeller() or part.is_powered_wheel()):
+                return True
+        for other in power:
+            if id(other) in seen:
+                continue
+            if _power_joined(model, current, other):
+                seen.add(id(other))
+                stack.append(other)
+    return False
+
+
+def _power_joined(model: Vehicle, left: _Site, right: _Site) -> bool:
+    if _manhattan(left.voxel, right.voxel) <= 1:
+        return True
+    for link in model.links:
+        if link.type is not NodeType.POWER:
+            continue
+        ends = (link.a, link.b)
+        if left.voxel in ends and right.voxel in ends:
             return True
     return False
 

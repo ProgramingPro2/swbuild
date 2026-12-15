@@ -1,7 +1,7 @@
 # Definition ids import_rom will emit.
 # Lines are ids. A # starts a comment. Blank lines are ignored.
+# Every id is a definitions filename in this install.
 # Fixture stubs are generated from tests/fixtures/definitions, not from this list.
-# Nothing here is extracted from a game install.
 
 01_block
 02_wedge
@@ -12,27 +12,15 @@
 seat_passenger
 seat_racing
 motor_small
-motor_small_electric
-engine_small
 battery_small
 battery_large
 fluid_tank_small
 fluid_tank_medium
-propeller_small
-propeller_large
-rudder_small
+propeller
+large_propeller
+propeller_pitch_small
 wheel_advanced_3
 wheel_advanced_5
 wheel_advanced_3_sus
 wheel_advanced_5_sus
-pivot_a
-pivot_robotic
-hinge_a
-piston_a
-light_small
 searchlight_small
-dial_panel
-button_panel
-sensor_altitude
-sensor_linear_speed
-gyro_a

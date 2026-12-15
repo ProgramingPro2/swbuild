@@ -62,8 +62,21 @@ async def _skiff(tmp_path: Path, monkeypatch: object) -> None:
         assert "PilotSeat" in script.contents[0].text
         index = await client.read_resource("swbuild://catalog/index")
         assert "01_block" in index.contents[0].text
-        part = await client.read_resource("swbuild://catalog/part/seat_pilot")
-        assert "axis_ws" in part.contents[0].text
+        part = await client.read_resource("swbuild://catalog/part/seat")
+        assert "axis_2" in part.contents[0].text
+        drive = await client.read_resource("swbuild://guides/drive")
+        assert "Axis 2" in drive.contents[0].text
+        hull = await client.read_resource("swbuild://guides/hull")
+        assert "02_wedge" in hull.contents[0].text
+        missing = await client.read_resource("swbuild://parts/not_a_generated_part")
+        assert "SWBUILD_ROM" in missing.contents[0].text
+        search = next(tool for tool in tools.tools if tool.name == "search_parts")
+        assert "swbuild://guides/build" in (search.description or "")
+        found = await client.call_tool("search_parts", {"query": "seat", "limit": 5})
+        listed = found.structured_content
+        assert isinstance(listed, dict)
+        guides = listed["guides"]
+        assert "swbuild://guides/drive" in guides
         example = await client.read_resource("swbuild://examples/skiff")
         assert "mirror" in example.contents[0].text
         docs = await client.read_resource("swbuild://docs/api")

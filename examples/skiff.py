@@ -13,7 +13,7 @@ def build() -> Vehicle:
         vehicle.box(parts.Block, (0, 0, 0), (2, 0, 8))
     seat = vehicle.place(parts.PilotSeat, at=(0, 1, 2), facing=NORTH)
     motor = vehicle.place(parts.SmallElectricMotor, at=(0, 1, 6), facing=NORTH)
-    vehicle.wire(seat.axis_ws, motor.throttle)
+    vehicle.wire(seat.axis_2, motor.throttle)
     return vehicle
 
 

@@ -215,7 +215,8 @@ def _emit_links(model: Vehicle, expressions: dict[int, str]) -> list[str]:
             kind = link.type.name.lower()
             lines.append(f"# dangling link {kind} {link.a} -> {link.b}")
             continue
-        lines.append(f"v.wire({source}, {dest})")
+        verb = "pipe" if link.type in {NodeType.POWER, NodeType.FLUID} else "wire"
+        lines.append(f"v.{verb}({source}, {dest})")
     return lines
 
 

@@ -214,9 +214,18 @@ def test_power_fluid_and_electric(tmp_path: Path) -> None:
         'v = Vehicle("t")\n'
         "v.place(parts.SmallElectricMotor)\n",
     )
-    codes = {item.code for item in check(alone.model)}
-    assert "power_fluid" in codes
-    assert "electric" in codes
+    findings = check(alone.model)
+    throttle = _one(findings, "motor_throttle")
+    electric = _one(findings, "electric")
+    shaft = _one(findings, "motor_shaft")
+    assert throttle.severity is Severity.ERROR
+    assert electric.severity is Severity.ERROR
+    assert shaft.severity is Severity.ERROR
+    assert "motor_small" in throttle.message and "(0, 0, 0)" in throttle.message
+    assert "motor_small" in electric.message and "(0, 0, 0)" in electric.message
+    assert "motor_small" in shaft.message and "RPS" in shaft.message
+    assert "(0, 0, 1)" in shaft.message
+    assert "power_fluid" not in {item.code for item in findings}
     linked = _build(
         tmp_path,
         "from swbuild import Vehicle, parts\n"
@@ -226,9 +235,10 @@ def test_power_fluid_and_electric(tmp_path: Path) -> None:
         "v.model.links.append(Link(type=NodeType.POWER, a=(0, 0, 1), b=(0, 0, 1)))\n"
         "v.model.links.append(Link(type=NodeType.ELECTRIC, a=(0, 0, 0), b=(0, 0, 0)))\n",
     )
-    gone = {item.code for item in check(linked.model)}
-    assert "power_fluid" not in gone
-    assert "electric" in gone
+    still = check(linked.model)
+    assert "power_fluid" not in {item.code for item in still}
+    assert _one(still, "electric").severity is Severity.ERROR
+    assert _one(still, "motor_shaft").severity is Severity.ERROR
     sourced = _build(
         tmp_path,
         "from swbuild import Vehicle, parts\n"
@@ -238,6 +248,14 @@ def test_power_fluid_and_electric(tmp_path: Path) -> None:
         "v.wire(battery.electric, motor.electric)\n",
     )
     assert "electric" not in {item.code for item in check(sourced.model)}
+    propeller = _build(
+        tmp_path,
+        "from swbuild import Vehicle, parts\n"
+        'v = Vehicle("t")\n'
+        "v.place(parts.Propeller)\n",
+    )
+    loose = _one(check(propeller.model), "power_fluid")
+    assert loose.severity is Severity.WARNING
 
 
 def test_seat_path_and_missing_seat(tmp_path: Path) -> None:
@@ -266,7 +284,7 @@ def test_seat_path_and_missing_seat(tmp_path: Path) -> None:
         'v = Vehicle("t")\n'
         "seat = v.place(parts.PilotSeat, at=(0, 0, 0), facing=NORTH)\n"
         "motor = v.place(parts.SmallElectricMotor, at=(0, 0, 3), facing=NORTH)\n"
-        "v.wire(seat.axis_ws, motor.throttle)\n",
+        "v.wire(seat.axis_2, motor.throttle)\n",
     )
     assert "seat_path" not in {item.code for item in check(wired.model)}
 

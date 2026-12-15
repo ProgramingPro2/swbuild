@@ -52,6 +52,12 @@ def test_predicates_reject_stand_ins() -> None:
     boat.place(parts.SmallElectricMotor, at=(0, 0, 3), facing=NORTH)
     boat.model.links.append(Link(type=NodeType.NUMBER, a=(9, 9, 9), b=(8, 8, 8)))
     assert check_fraction("boat", boat.model, context) < 1
+    no_prop = Vehicle("no-prop")
+    seat = no_prop.place(parts.PilotSeat, at=(0, 1, 1), facing=NORTH)
+    motor = no_prop.place(parts.SmallElectricMotor, at=(0, 1, 5), facing=NORTH)
+    no_prop.place(parts.SmallBattery, at=(1, 1, 4))
+    no_prop.wire(seat.axis_2, motor.throttle)
+    assert check_fraction("boat", no_prop.model, context) < 1
     scratch = Vehicle("scratch")
     scratch.place(parts.PilotSeat, at=(0, 1, 2), facing=NORTH)
     scratch.place(parts.Wedge, at=(0, 0, 5))
